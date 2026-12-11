@@ -11,7 +11,7 @@ import remarkGfm from "remark-gfm";
 import { ReadingProgress } from "@/components/article/ReadingProgress";
 import { ShareButton } from "@/components/article/ShareButton";
 import { TableOfContents } from "@/components/article/TableOfContents";
-import { ImageWithCaption, YouTubeEmbed } from "@/components/mdx";
+import { Bars, ImageWithCaption, Stats, YouTubeEmbed } from "@/components/mdx";
 import { CodeBlock } from "@/components/mdx/CodeBlock";
 import {
   extractHeadings,
@@ -21,7 +21,9 @@ import {
 } from "@/lib/article";
 
 const components = {
+  Bars,
   ImageWithCaption,
+  Stats,
   YouTubeEmbed,
   h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h1
