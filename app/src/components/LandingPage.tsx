@@ -500,6 +500,7 @@ export default function LandingPage() {
                 alt="Doğukan Ürker"
                 fill
                 priority
+                fetchPriority="high"
                 sizes="(max-width: 640px) 220px, (max-width: 1200px) 26vw, 360px"
                 className="object-cover grayscale transition-[filter,transform] duration-700 group-hover:grayscale-0 group-hover:scale-[1.04]"
               />
