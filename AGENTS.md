@@ -79,6 +79,9 @@ Next.js 16 App Router, React 19, React Server Components by default
   lookup); `GET` returns aggregated stats and is gated behind a bearer token
   (`ANALYTICS_PASSWORD`). The Mongo client (`src/lib/mongodb.ts`) is a cached
   singleton (reused across hot reloads in dev).
+  Vercel Web Analytics (`@vercel/analytics`, `<Analytics />` in
+  `src/app/layout.tsx`) runs next to it; its numbers are in the Vercel
+  dashboard.
 
 - **GitHub stats / projects** (`src/lib/fetchRepos.ts`,
   `src/app/api/github/stats/`, `src/app/projects/`): fetches repos/contributors
