@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { AnalyticsProvider } from "@/components/analytics-provider";
+import { SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,6 +31,12 @@ const DESCRIPTION =
   "i build detection for ai-generated media at Sensity AI and take it from idea to shipped.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  // "./" resolves against each page's own path, so every page gets a
+  // canonical link to itself on the one host.
+  alternates: {
+    canonical: "./",
+  },
   title: "Doğukan",
   description: DESCRIPTION,
   keywords: [
@@ -53,7 +60,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: SHARE_TITLE,
     description: DESCRIPTION,
-    url: "https://dogukanurker.com",
+    url: SITE_URL,
     siteName: "Doğukan Ürker Portfolio",
     type: "website",
     // og:image is auto-generated from app/src/app/opengraph-image.tsx

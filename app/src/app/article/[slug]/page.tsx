@@ -19,6 +19,7 @@ import {
   getAllPosts,
   getPostBySlug,
 } from "@/lib/article";
+import { SITE_URL } from "@/lib/site";
 
 const components = {
   Bars,
@@ -169,9 +170,8 @@ export async function generateMetadata({
     };
   }
 
-  const articleUrl = `https://dogukanurker.com/article/${slug}`;
-  const ogImage =
-    post.bannerImage || "https://dogukanurker.com/opengraph-image";
+  const articleUrl = `${SITE_URL}/article/${slug}`;
+  const ogImage = post.bannerImage || `${SITE_URL}/opengraph-image`;
 
   return {
     title: post.title,
@@ -254,7 +254,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             Back to Articles
           </Link>
 
-          <ShareButton url={`https://dogukanurker.com/article/${slug}`} />
+          <ShareButton url={`${SITE_URL}/article/${slug}`} />
         </div>
 
         <header className="mb-12 space-y-6 text-center">

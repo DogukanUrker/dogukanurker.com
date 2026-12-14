@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Doğukan Ürker — cv",
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
     title: "Doğukan Ürker — cv",
     description:
       "full-stack engineer at Sensity AI: experience, selected projects, and skills.",
-    url: "https://dogukanurker.com/cv",
+    url: `${SITE_URL}/cv`,
     type: "profile",
   },
 };

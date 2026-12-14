@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { formatDate, getAllPosts } from "@/lib/article";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Articles",
@@ -12,12 +13,12 @@ export const metadata: Metadata = {
     title: "Articles | Dogukan Urker",
     description:
       "Explore articles about software engineering, web development, and programming best practices.",
-    url: "https://dogukanurker.com/article",
+    url: `${SITE_URL}/article`,
     siteName: "Dogukan Urker",
     locale: "en_US",
     images: [
       {
-        url: "https://dogukanurker.com/opengraph-image",
+        url: `${SITE_URL}/opengraph-image`,
         width: 1200,
         height: 630,
         alt: "Dogukan Urker - Articles",
@@ -30,12 +31,12 @@ export const metadata: Metadata = {
     title: "Articles | Dogukan Urker",
     description:
       "Explore articles about software engineering, web development, and programming best practices.",
-    images: ["https://dogukanurker.com/opengraph-image"],
+    images: [`${SITE_URL}/opengraph-image`],
     creator: "@dogukanurker",
     site: "@dogukanurker",
   },
   alternates: {
-    canonical: "https://dogukanurker.com/article",
+    canonical: `${SITE_URL}/article`,
   },
 };
 

@@ -84,6 +84,17 @@ Next.js 16 App Router, React 19, React Server Components by default
   `src/app/api/github/stats/`, `src/app/projects/`): fetches repos/contributors
   from the GitHub API for the projects page.
 
+- **Search engine files** (`src/lib/site.ts`, `src/app/sitemap.ts`,
+  `src/app/robots.ts`): `SITE_URL` in `site.ts` is the one host
+  (`https://www.dogukanurker.com`) for every absolute address: sitemap,
+  robots.txt, canonical links, `og:url`. Never hardcode the domain elsewhere.
+  The sitemap lists `FIXED_PATHS` plus one entry per article and per repo
+  (lowercase, like the links on `/projects`); add a new fixed page to
+  `FIXED_PATHS`. The root layout sets `alternates.canonical: "./"`, so each
+  page gets a canonical link to itself. `src/app/[slug]/` has no `loading.tsx`
+  on purpose: with one, the response starts streaming before `notFound()` runs
+  and unknown addresses answer 200 instead of 404.
+
 ### Environment variables
 
 Used across the app (none committed):
