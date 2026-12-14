@@ -93,6 +93,12 @@ Next.js 16 App Router, React 19, React Server Components by default
   page gets a canonical link to itself. `src/app/[slug]/` has no `loading.tsx`
   on purpose: with one, the response starts streaming before `notFound()` runs
   and unknown addresses answer 200 instead of 404.
+  A page that sets its own title must also spread `shareMeta()` from `site.ts`
+  into its metadata: `openGraph` and `twitter` are inherited whole from the
+  root layout, so without it the link preview shows the home page's title and
+  address, and a page with its own `openGraph` block loses the share image.
+  Project pages build title and description from the repo in
+  `generateMetadata`. `/ogImage` is a preview page and is `noindex`.
 
 ### Environment variables
 

@@ -5,6 +5,7 @@ import {
   fetchLanguages,
   fetchRepos,
 } from "@/lib/fetchRepos";
+import { SITE_URL, shareMeta } from "@/lib/site";
 import { ProjectDetailsClient } from "./project-details";
 
 interface PageProps {
@@ -27,16 +28,41 @@ export async function generateStaticParams() {
   }
 }
 
-// the page matches the repo name in any letter case, so point every variant
-// at the lowercase address.
+// each project page gets its own title and description from the repo. the
+// page matches the repo name in any letter case, so the canonical link points
+// every variant at the lowercase address.
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const path = `/${slug.toLowerCase()}`;
+  const alternates = { canonical: `${SITE_URL}${path}` };
+
+  let repo = null;
+  try {
+    const data = await fetchRepos(
+      "dogukanurker",
+      process.env.GITHUB_API_KEY ?? "",
+    );
+    repo = data.find((r) => r.name.toLowerCase() === slug.toLowerCase());
+  } catch (error) {
+    console.error("Error fetching repo for metadata:", error);
+  }
+
+  if (!repo) {
+    return { alternates };
+  }
+
+  const title = `${repo.name} — Doğukan Ürker`;
+  const description =
+    repo.description ||
+    `${repo.name}, an open-source project by Doğukan Ürker.`;
+
   return {
-    alternates: {
-      canonical: `/${slug.toLowerCase()}`,
-    },
+    title,
+    description,
+    alternates,
+    ...shareMeta({ title, description, path }),
   };
 }
 
